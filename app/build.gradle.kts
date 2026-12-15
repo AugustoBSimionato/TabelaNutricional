@@ -41,8 +41,10 @@ android {
 
 dependencies {
     implementation(platform(libs.koin.bom))
+    implementation(libs.androidx.compose.runtime)
     implementation(libs.koin.core)
     implementation(libs.koin.android)
+    implementation(libs.koin.compose)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

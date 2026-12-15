@@ -4,10 +4,14 @@ import com.augusto.tabelanutricional.data.datasource.local.HealthyRecipeLocalDat
 import com.augusto.tabelanutricional.data.datasource.local.MockHealthyRecipeLocalDataSourceImpl
 import com.augusto.tabelanutricional.data.datasource.local.MockWellnessNewsLocalDataSourceImpl
 import com.augusto.tabelanutricional.data.datasource.local.WellnessNewsLocalDataSource
+import com.augusto.tabelanutricional.data.repository.HealthyRecipeRepositoryImpl
 import com.augusto.tabelanutricional.data.repository.HomeContentRepositoryImpl
+import com.augusto.tabelanutricional.domain.repository.HealthyRecipeRepository
 import com.augusto.tabelanutricional.domain.repository.HomeContentRepository
 import com.augusto.tabelanutricional.domain.usecase.GetHealthyRecipeByIdUseCase
 import com.augusto.tabelanutricional.domain.usecase.GetHomeContentUseCase
+import com.augusto.tabelanutricional.domain.usecase.IsHealthyRecipeFavoriteUseCase
+import com.augusto.tabelanutricional.domain.usecase.UpdateHealthyRecipeIsFavoriteUseCase
 import com.augusto.tabelanutricional.ui.screen.healthy_recipe_details.HealthyRecipeDetailsViewModel
 import com.augusto.tabelanutricional.ui.screen.home.HomeViewModel
 import org.koin.core.module.dsl.bind
@@ -25,6 +29,8 @@ object AppModules {
     val domainModule = module {
         factory { GetHomeContentUseCase(get()) }
         factory { GetHealthyRecipeByIdUseCase(get()) }
+        factory { IsHealthyRecipeFavoriteUseCase(get()) }
+        factory { UpdateHealthyRecipeIsFavoriteUseCase(get()) }
     }
 
     val dataModule = module {
@@ -38,6 +44,10 @@ object AppModules {
 
         singleOf(::HomeContentRepositoryImpl) {
             bind<HomeContentRepository>()
+        }
+
+        singleOf(::HealthyRecipeRepositoryImpl) {
+            bind<HealthyRecipeRepository>()
         }
     }
 }
